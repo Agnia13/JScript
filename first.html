@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <script>
+    const users = [
+    { id: 1, name: "Anna", age: 22, city: "Moscow", isActive: true },
+    { id: 2, name: "Oleg", age: 17, city: "Kazan", isActive: false },
+    { id: 3, name: "Ivan", age: 30, city: "Moscow", isActive: true },
+    { id: 4, name: "Maria", age: 25, city: "Sochi", isActive: false }
+    ];
+
+    // 1
+    function getActiveUsers(usersArray) {
+        return usersArray.filter(users => users.isActive);
+    }
+
+    // 2
+    const getUserNames = (usersArray) => usersArray.map(user => user.name);
+
+    // 3
+    function findUserById(usersArray, id) {
+        const user = usersArray.find(user => user.id === id);
+        return user !== undefined ? user : null;
+    }
+
+    // 4 
+    function getUsersStatistics(usersArray) {
+        const activeUsers = usersArray.filter(user => user.isActive);
+  
+        return {
+            total: users.length,
+            active: activeUsers.length,
+            inactive: users.length - activeUsers.length
+        };
+    }
+
+    // 5 
+    function getAverageAge(usersArray) {
+        const totalAge = users.reduce((sum, user) => sum + user.age, 0);
+        return totalAge / users.length;
+    }
+
+    // 6
+    function groupUsersByCity(usersArray) {
+        return usersArray.reduce((result, user) => {
+            if (!result[user.city]) {
+                result[user.city] = [];
+            }
+            result[user.city].push(user);
+            return result;
+        }, {});
+    }
+
+    console.log("1. Активные пользователи:", getActiveUsers(users));
+    console.log("2. Имена пользователей:", getUserNames(users));
+    console.log("3. Поиск пользователя с id=3:", findUserById(users, 3));
+    console.log("3. Поиск пользователя с id=5:", findUserById(users, 5));
+    console.log("4. Статистика:", getUsersStatistics(users));
+    console.log("5. Средний возраст:", getAverageAge(users));
+    console.log("6. Группировка по городам:", groupUsersByCity(users));
+
+   </script> 
+</body>
+</html>
